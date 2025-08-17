@@ -1,0 +1,97 @@
+<div class="projects-container">
+  <div class="header">
+    <h2>My Projects</h2>
+    <button class="btn btn-primary" (click)="startAdd()" *ngIf="!editMode && !addMode">
+      Add New Project
+    </button>
+  </div>
+
+  <!-- Loading indicator -->
+  <div *ngIf="isLoading" class="loading">
+    Loading projects...
+  </div>
+
+  <!-- Add/Edit Form -->
+  <div *ngIf="editMode || addMode" class="project-form">
+    <h3>{{ addMode ? 'Add New Project' : 'Edit Project' }}</h3>
+
+    <form (ngSubmit)="addMode ? saveNewProject() : saveChanges()" #projectForm="ngForm">
+      <div class="form-group">
+        <label for="name">Project Name *</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          [(ngModel)]="formData.name"
+          required
+          class="form-control"
+          placeholder="Enter project name">
+      </div>
+
+      <div class="form-group">
+        <label for="img">Image URL *</label>
+        <input
+          type="url"
+          id="img"
+          name="img"
+          [(ngModel)]="formData.img"
+          required
+          class="form-control"
+          placeholder="Enter image URL">
+      </div>
+
+      <div class="form-group">
+        <label for="gitLink">GitHub Link *</label>
+        <input
+          type="url"
+          id="gitLink"
+          name="gitLink"
+          [(ngModel)]="formData.gitLink"
+          required
+          class="form-control"
+          placeholder="GitHub repository URL">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success" [disabled]="!projectForm.form.valid">
+          {{ addMode ? 'Create Project' : 'Save Changes' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancelEdit()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Projects List -->
+  <div *ngIf="!editMode && !addMode" class="projects-list">
+    <div *ngIf="projects.length === 0 && !isLoading" class="no-projects">
+      <p>No projects found. Start by adding your first project!</p>
+    </div>
+
+    <div *ngFor="let project of projects" class="project-card">
+      <div class="project-image" *ngIf="project.img">
+        <img [src]="project.img" [alt]="project.name" />
+      </div>
+
+      <div class="project-content">
+        <h3>{{ project.name }}</h3>
+
+        <div class="project-links">
+          <a [href]="project.gitLink" target="_blank" class="btn btn-outline">
+            GitHub
+          </a>
+        </div>
+
+        <div class="project-actions">
+          <button class="btn btn-primary btn-sm" (click)="startEdit(project)">
+            Edit
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="deleteProject(project)">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

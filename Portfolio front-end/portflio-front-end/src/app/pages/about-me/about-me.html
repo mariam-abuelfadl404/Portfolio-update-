@@ -1,0 +1,75 @@
+<div class="about-container" *ngIf="about">
+
+  <!-- Left side - Services as floating cards -->
+  <div *ngIf="!isEditing" class="services-section">
+    <div class="service-card" *ngFor="let service of about.services; let i = index">
+      <div class="card-number">{{ i + 1 }}</div>
+      <div class="card-title">Professional Service</div>
+      <div class="card-description">{{ service }}</div>
+    </div>
+  </div>
+
+  <!-- Right side - Main content -->
+  <div *ngIf="!isEditing" class="content-section">
+    <div class="section-label">ABOUT ME</div>
+    <h2 class="main-title">We are the <span class="highlight">best in your city</span></h2>
+
+    <p class="main-description">{{ about.desc }}</p>
+
+    <!-- Statistics section -->
+    <div class="stats-section">
+      <div class="stat-item">
+        <div class="stat-number">{{ about.edu?.length || 0 }}</div>
+        <div class="stat-label">Education completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">{{ about.services?.length || 0 }}</div>
+        <div class="stat-label">Services</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Projects done</div>
+      </div>
+    </div>
+
+    <!-- Education section -->
+    <div class="education-section">
+      <h4 style="color: #047857; margin-bottom: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Education:</h4>
+      <div class="education-item" *ngFor="let eduItem of about.edu">
+        {{ eduItem.degree }} - {{ eduItem.institution }} ({{ eduItem.year }})
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="btn-container">
+      <a [href]="about.cv" target="_blank" class="btn download-btn">📄 Download CV</a>
+      <button class="btn edit-btn" (click)="isEditing = true">✏️ Edit Profile</button>
+    </div>
+  </div>
+
+  <!-- Edit Form (full width when editing) -->
+  <div *ngIf="isEditing" class="edit-form">
+    <label>Description:</label>
+    <textarea [(ngModel)]="about.desc" placeholder="Tell us about yourself..."></textarea>
+
+    <label>Services:</label>
+    <div *ngFor="let service of about.services; let i = index">
+      <input [(ngModel)]="about.services[i]" [placeholder]="'Service ' + (i + 1)" />
+    </div>
+
+    <label>Education:</label>
+    <div *ngFor="let eduItem of about.edu; let i = index">
+      <input [(ngModel)]="about.edu[i].degree" placeholder="Degree" />
+      <input [(ngModel)]="about.edu[i].institution" placeholder="Institution" />
+      <input [(ngModel)]="about.edu[i].year" placeholder="Year" />
+    </div>
+
+    <label>CV Link:</label>
+    <input [(ngModel)]="about.cv" placeholder="Google Drive Link or CV URL" />
+
+    <div class="btn-container">
+      <button class="btn" (click)="saveAbout()">💾 Save Changes</button>
+      <button class="btn" (click)="cancelEdit()">❌ Cancel</button>
+    </div>
+  </div>
+</div>

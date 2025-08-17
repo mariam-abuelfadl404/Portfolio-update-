@@ -1,0 +1,58 @@
+<div class="hero" *ngIf="heroSection">
+  <!-- Content Section -->
+  <div class="hero-content">
+    <div *ngIf="!editMode">
+      <p class="hero-greeting">{{ heroSection.greet }} <span class="wave">👋</span></p>
+      <h1 class="hero-title">
+      </h1>
+      <p class="hero-description">{{ heroSection.desc }}</p>
+
+      <button class="btn btn-secondary" (click)="editMode = true">
+        ✏️ Edit
+      </button>
+    </div>
+
+    <div class="edit-form" *ngIf="editMode">
+      <div class="form-group">
+        <label for="img-input">Image URL</label>
+        <input
+          id="img-input"
+          class="form-input"
+          [(ngModel)]="updatedData.img"
+          placeholder="Enter image URL">
+      </div>
+
+      <div class="form-group">
+        <label for="greeting-input">Greeting</label>
+        <input
+          id="greeting-input"
+          class="form-input"
+          [(ngModel)]="updatedData.greet"
+          placeholder="Enter greeting text">
+      </div>
+
+      <div class="form-group">
+        <label for="desc-input">Description</label>
+        <textarea
+          id="desc-input"
+          class="form-textarea"
+          [(ngModel)]="updatedData.desc"
+          placeholder="Enter description"></textarea>
+      </div>
+
+      <div class="form-buttons">
+        <button class="btn btn-save" (click)="saveChanges()">
+          💾 Save Changes
+        </button>
+        <button class="btn btn-cancel" (click)="editMode = false">
+          ❌ Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Section -->
+  <div class="hero-image">
+    <img [src]="heroSection.img" [alt]="heroSection.greet + ' - Profile Image'">
+  </div>
+</div>

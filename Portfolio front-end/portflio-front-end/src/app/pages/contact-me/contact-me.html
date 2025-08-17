@@ -1,0 +1,40 @@
+<!-- Updated contact-me.html with single div structure -->
+<div class="contact" *ngIf="contact">
+  <!-- Normal View Mode -->
+  <div *ngIf="!editMode" class="contact-container">
+    <button class="view-edit-btn edit-btn" (click)="editMode = true">✏️ Edit</button>
+    <h2>Contact Us</h2>
+    <p class="subtitle">Please feel free to contact us and we will get back to you as soon as we can.</p>
+
+    <div class="contact-display">
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div>
+          <strong>Phone:</strong>
+          <p>{{ contact?.phone }}</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon">📧</span>
+        <div>
+          <strong>Email:</strong>
+          <p>{{ contact?.email }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Mode -->
+  <div *ngIf="editMode" class="edit-form">
+    <h2>Edit Contact Information</h2>
+
+    <input [(ngModel)]="updatedData.email" placeholder="Enter email address">
+    <input [(ngModel)]="updatedData.phone" placeholder="Enter phone number">
+
+    <div class="edit-buttons">
+      <button class="edit-btn save-btn" (click)="saveChanges()">💾 Save</button>
+      <button class="edit-btn cancel-btn" (click)="editMode = false">❌ Cancel</button>
+    </div>
+  </div>
+</div>
